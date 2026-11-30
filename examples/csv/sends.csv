@@ -1,0 +1,21 @@
+id,campaign,template,status,sent_at,replied_at
+p0003,push_1,welcome,delivered,2026-11-15 20:00:00,2026-11-15 21:00:00
+p0006,push_1,welcome,delivered,2026-11-23 18:00:00,
+p0009,push_1,welcome,delivered,2026-11-19 00:00:00,2026-11-19 01:00:00
+p0012,push_1,welcome,delivered,2026-11-23 13:00:00,
+p0015,push_1,welcome,delivered,2026-11-16 22:00:00,2026-11-16 23:00:00
+p0018,push_1,welcome,delivered,2026-11-19 11:00:00,
+p0021,push_1,welcome,delivered,2026-11-17 20:00:00,2026-11-17 21:00:00
+p0024,push_1,welcome,delivered,2026-11-16 17:00:00,
+p0027,push_1,welcome,delivered,2026-11-12 18:00:00,2026-11-12 19:00:00
+p0030,push_1,welcome,delivered,2026-11-23 15:00:00,
+p0033,push_1,welcome,delivered,2026-11-18 20:00:00,2026-11-18 21:00:00
+p0036,push_1,welcome,delivered,2026-11-20 11:00:00,
+p0039,push_1,welcome,delivered,2026-11-22 00:00:00,2026-11-22 01:00:00
+p0042,push_1,welcome,delivered,2026-11-13 21:00:00,
+p0045,push_1,welcome,delivered,2026-11-11 18:00:00,2026-11-11 19:00:00
+p0048,push_1,welcome,delivered,2026-11-15 23:00:00,
+p0051,push_1,welcome,delivered,2026-11-16 23:00:00,2026-11-17 00:00:00
+p0054,push_1,welcome,delivered,2026-11-19 23:00:00,
+p0057,push_1,welcome,delivered,2026-11-18 15:00:00,2026-11-18 16:00:00
+p0060,push_1,welcome,delivered,2026-11-10 12:00:00,

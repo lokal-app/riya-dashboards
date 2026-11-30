@@ -23,6 +23,7 @@ from fastapi import APIRouter, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 
 from app import stt, whatsapp
+from app import product
 from app.config import settings
 from app.db import pool
 
@@ -116,17 +117,26 @@ async def admin_icon_32():
                     headers={"Cache-Control": "public, max-age=86400"})
 
 
+@router.get("/admin/inbox", response_class=HTMLResponse)
+async def inbox_page(request: Request):
+    """Live chats, templates and segments. (The dashboard is app/analytics.py.)"""
+    if not _authed(request):
+        return HTMLResponse(product.brand(LOGIN_HTML), status_code=401)
+    return HTMLResponse(product.brand(PAGE_HTML))
+
+
 @router.get("/admin", response_class=HTMLResponse)
 async def admin_page(request: Request):
     if not _authed(request):
-        return HTMLResponse(LOGIN_HTML, status_code=401)
+        return HTMLResponse(product.brand(LOGIN_HTML), status_code=401)
     if request.query_params.get("token"):
         # Set the cookie, then drop the token from the address bar (and from
         # every later access-log line, browser history and screenshot).
         resp = RedirectResponse("/admin", status_code=303)
         _set_cookie(resp, request)
         return resp
-    return HTMLResponse(PAGE_HTML)
+    from app import analytics
+    return analytics.page()
 
 
 @router.post("/admin/login")
@@ -139,7 +149,7 @@ async def admin_login(request: Request):
         or hmac.compare_digest(pw, settings.ADMIN_TOKEN)
     )
     if not ok:
-        return HTMLResponse(LOGIN_HTML.replace("<!--err-->", '<div class="err">Galat password</div>'),
+        return HTMLResponse(product.brand(LOGIN_HTML).replace("<!--err-->", '<div class="err">Wrong password</div>'),
                             status_code=401)
     resp = RedirectResponse("/admin", status_code=303)
     _set_cookie(resp, request)
@@ -180,7 +190,7 @@ ADS_ACCESS_TOKEN = _os.getenv("ADS_ACCESS_TOKEN", "")          # system-user tok
 CTWA_CAMPAIGN_IDS = [c.strip() for c in _os.getenv("CTWA_CAMPAIGN_IDS", "").split(",") if c.strip()]
 
 
-CTWA_LANGS = ("hi", "ta", "te", "kn")
+CTWA_LANGS = product.LANGS
 
 
 async def _ctwa_campaigns(lang: str = "") -> list[str]:
@@ -547,7 +557,7 @@ async def _by_language(since: datetime, ctwa: dict | None) -> list[dict]:
     trial / subscribed after their first chat, and what it cost (Meta messages
     at the per-message rate, CTWA chats free for 72 h, plus the click-to-WhatsApp
     ad spend shared by each language's share of ad leads)."""
-    lang_sql = "COALESCE(NULLIF(s.app_language,''), NULLIF(u.language,''), 'hi')"
+    lang_sql = "COALESCE(NULLIF(s.app_language,''), NULLIF(u.language,''), '" + product.DEFAULT_LANG + "')"
     async with pool().acquire() as con:
         conv = await con.fetch(f"""
             WITH fc AS (SELECT m.user_id, min(m.created_at) AS first_in,
@@ -1429,9 +1439,9 @@ body.chatsp .pbar{display:none}
 </style></head>
 <body>
 <header class="top">
- <a class="brand" href="#/"><span class="me">R</span><b>Riya admin</b></a>
+ <a class="brand" href="/admin"><span class="me">R</span><b>Riya admin</b></a>
  <nav class="nav">
-  <a href="#/" data-page="home"><svg class="i" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-5 4 3 5-7"/></svg><span>Dashboard</span></a>
+  <a href="/admin" data-page="home"><svg class="i" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-5 4 3 5-7"/></svg><span>Dashboard</span></a>
   <a href="#/chats" data-page="chats"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-5A8 8 0 1 1 21 12z"/></svg><span>Live chats</span></a>
   <a href="#/templates" data-page="templates"><svg class="i" viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg><span>Templates</span></a>
   <a href="/admin/ads"><svg class="i" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14h3v4H7zM12 9h3v9h-3zM17 5h3v13h-3z"/></svg><span>WhatsApp ads</span></a>
@@ -1445,6 +1455,8 @@ body.chatsp .pbar{display:none}
 <div class="page" id="page"></div>
 
 <script>
+// the dashboard is the homepage now; this page only holds chats, templates and segments
+if(!/^#\/(chats|templates|segments)/.test(location.hash))location.replace('/admin');
 const $=s=>document.querySelector(s);
 const n=v=>(v??0).toLocaleString('en-IN');
 const pct=(a,b)=>b?Math.round(1000*a/b)/10+'%':'—';

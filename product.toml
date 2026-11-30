@@ -1,0 +1,42 @@
+# Everything that makes the dashboard yours. Change this file, restart, done.
+
+name      = "Riya"            # the bot / sender, shown in titles and labels
+app_name  = "Sahi English"    # the product people sign up in
+accent    = "#00705b"         # buttons, active tab
+currency  = "₹"
+locale    = "en-IN"           # number and date format
+
+# Languages (or any other split: country, city, plan). Keys are what your data
+# holds, values are what the page shows. The first one is the default.
+[languages]
+hi = "Hindi"
+te = "Telugu"
+ta = "Tamil"
+kn = "Kannada"
+
+[data]
+start_day        = "auto"     # first day on the page; "auto" = your oldest data
+install_to_login = 0.70       # share of installs that log in (cost per install is an estimate)
+trial_ends_days  = 4          # a trial counts as ended after this many days (Trial to paid)
+refresh_seconds  = 600        # how often the numbers are rebuilt
+
+# messages.variant that count as a retargeting message, and the label they get.
+# The regular expression is matched from the start. Templates are in template_sends.
+[[touch]]
+match = "prerec_R"
+label = "Voice reminder"
+[[touch]]
+match = "(night_push|call_push|trial_push|install_push)"
+label = "Push voice note"
+[[touch]]
+match = "(ctwa_remind|trial_remind|nudge)"
+label = "Older reminder"
+
+# Live Meta ads only: which campaigns count, and the language each belongs to.
+[meta_ads]
+campaign_contains = "whatsapp"
+[meta_ads.language_codes]     # part of the campaign name = language key
+hi_004 = "hi"
+te_001 = "te"
+ta_002 = "ta"
+ka_003 = "kn"

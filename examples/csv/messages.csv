@@ -1,0 +1,136 @@
+id,direction,sent_at,text,kind,status
+p0001,in,2026-11-13 17:01:00,Hello,,
+p0001,out,2026-11-13 17:02:00,Hi! How can I help?,,read
+p0002,in,2026-11-18 10:01:00,Hello,,
+p0002,out,2026-11-18 10:02:00,Hi! How can I help?,,read
+p0003,in,2026-11-15 17:01:00,Hello,,
+p0003,out,2026-11-15 17:02:00,Hi! How can I help?,,read
+p0004,in,2026-11-17 18:01:00,Hello,,
+p0004,out,2026-11-17 18:02:00,Hi! How can I help?,,read
+p0004,out,2026-11-18 00:00:00,Your trial is waiting,nudge,delivered
+p0005,in,2026-11-19 08:01:00,Hello,,
+p0005,out,2026-11-19 08:02:00,Hi! How can I help?,,read
+p0006,in,2026-11-23 15:01:00,Hello,,
+p0006,out,2026-11-23 15:02:00,Hi! How can I help?,,read
+p0007,in,2026-11-14 16:01:00,Hello,,
+p0007,out,2026-11-14 16:02:00,Hi! How can I help?,,read
+p0008,in,2026-11-13 11:01:00,Hello,,
+p0008,out,2026-11-13 11:02:00,Hi! How can I help?,,read
+p0008,out,2026-11-13 17:00:00,Your trial is waiting,nudge,delivered
+p0009,in,2026-11-18 21:01:00,Hello,,
+p0009,out,2026-11-18 21:02:00,Hi! How can I help?,,read
+p0010,in,2026-11-18 15:01:00,Hello,,
+p0010,out,2026-11-18 15:02:00,Hi! How can I help?,,read
+p0011,in,2026-11-16 18:01:00,Hello,,
+p0011,out,2026-11-16 18:02:00,Hi! How can I help?,,read
+p0012,in,2026-11-23 10:01:00,Hello,,
+p0012,out,2026-11-23 10:02:00,Hi! How can I help?,,read
+p0012,out,2026-11-23 16:00:00,Your trial is waiting,nudge,delivered
+p0013,in,2026-11-20 10:01:00,Hello,,
+p0013,out,2026-11-20 10:02:00,Hi! How can I help?,,read
+p0014,in,2026-11-23 16:01:00,Hello,,
+p0014,out,2026-11-23 16:02:00,Hi! How can I help?,,read
+p0015,in,2026-11-16 19:01:00,Hello,,
+p0015,out,2026-11-16 19:02:00,Hi! How can I help?,,read
+p0016,in,2026-11-10 18:01:00,Hello,,
+p0016,out,2026-11-10 18:02:00,Hi! How can I help?,,read
+p0016,out,2026-11-11 00:00:00,Your trial is waiting,nudge,delivered
+p0017,in,2026-11-12 20:01:00,Hello,,
+p0017,out,2026-11-12 20:02:00,Hi! How can I help?,,read
+p0018,in,2026-11-19 08:01:00,Hello,,
+p0018,out,2026-11-19 08:02:00,Hi! How can I help?,,read
+p0019,in,2026-11-14 20:01:00,Hello,,
+p0019,out,2026-11-14 20:02:00,Hi! How can I help?,,read
+p0020,in,2026-11-10 21:01:00,Hello,,
+p0020,out,2026-11-10 21:02:00,Hi! How can I help?,,read
+p0020,out,2026-11-11 03:00:00,Your trial is waiting,nudge,delivered
+p0021,in,2026-11-17 17:01:00,Hello,,
+p0021,out,2026-11-17 17:02:00,Hi! How can I help?,,read
+p0022,in,2026-11-21 14:01:00,Hello,,
+p0022,out,2026-11-21 14:02:00,Hi! How can I help?,,read
+p0023,in,2026-11-21 20:01:00,Hello,,
+p0023,out,2026-11-21 20:02:00,Hi! How can I help?,,read
+p0024,in,2026-11-16 14:01:00,Hello,,
+p0024,out,2026-11-16 14:02:00,Hi! How can I help?,,read
+p0024,out,2026-11-16 20:00:00,Your trial is waiting,nudge,delivered
+p0025,in,2026-11-12 13:01:00,Hello,,
+p0025,out,2026-11-12 13:02:00,Hi! How can I help?,,read
+p0026,in,2026-11-11 08:01:00,Hello,,
+p0026,out,2026-11-11 08:02:00,Hi! How can I help?,,read
+p0027,in,2026-11-12 15:01:00,Hello,,
+p0027,out,2026-11-12 15:02:00,Hi! How can I help?,,read
+p0028,in,2026-11-13 12:01:00,Hello,,
+p0028,out,2026-11-13 12:02:00,Hi! How can I help?,,read
+p0028,out,2026-11-13 18:00:00,Your trial is waiting,nudge,delivered
+p0029,in,2026-11-22 18:01:00,Hello,,
+p0029,out,2026-11-22 18:02:00,Hi! How can I help?,,read
+p0030,in,2026-11-23 12:01:00,Hello,,
+p0030,out,2026-11-23 12:02:00,Hi! How can I help?,,read
+p0031,in,2026-11-16 16:01:00,Hello,,
+p0031,out,2026-11-16 16:02:00,Hi! How can I help?,,read
+p0032,in,2026-11-23 14:01:00,Hello,,
+p0032,out,2026-11-23 14:02:00,Hi! How can I help?,,read
+p0032,out,2026-11-23 20:00:00,Your trial is waiting,nudge,delivered
+p0033,in,2026-11-18 17:01:00,Hello,,
+p0033,out,2026-11-18 17:02:00,Hi! How can I help?,,read
+p0034,in,2026-11-16 17:01:00,Hello,,
+p0034,out,2026-11-16 17:02:00,Hi! How can I help?,,read
+p0035,in,2026-11-13 13:01:00,Hello,,
+p0035,out,2026-11-13 13:02:00,Hi! How can I help?,,read
+p0036,in,2026-11-20 08:01:00,Hello,,
+p0036,out,2026-11-20 08:02:00,Hi! How can I help?,,read
+p0036,out,2026-11-20 14:00:00,Your trial is waiting,nudge,delivered
+p0037,in,2026-11-19 18:01:00,Hello,,
+p0037,out,2026-11-19 18:02:00,Hi! How can I help?,,read
+p0038,in,2026-11-21 10:01:00,Hello,,
+p0038,out,2026-11-21 10:02:00,Hi! How can I help?,,read
+p0039,in,2026-11-21 21:01:00,Hello,,
+p0039,out,2026-11-21 21:02:00,Hi! How can I help?,,read
+p0040,in,2026-11-15 16:01:00,Hello,,
+p0040,out,2026-11-15 16:02:00,Hi! How can I help?,,read
+p0040,out,2026-11-15 22:00:00,Your trial is waiting,nudge,delivered
+p0041,in,2026-11-21 18:01:00,Hello,,
+p0041,out,2026-11-21 18:02:00,Hi! How can I help?,,read
+p0042,in,2026-11-13 18:01:00,Hello,,
+p0042,out,2026-11-13 18:02:00,Hi! How can I help?,,read
+p0043,in,2026-11-23 17:01:00,Hello,,
+p0043,out,2026-11-23 17:02:00,Hi! How can I help?,,read
+p0044,in,2026-11-14 12:01:00,Hello,,
+p0044,out,2026-11-14 12:02:00,Hi! How can I help?,,read
+p0044,out,2026-11-14 18:00:00,Your trial is waiting,nudge,delivered
+p0045,in,2026-11-11 15:01:00,Hello,,
+p0045,out,2026-11-11 15:02:00,Hi! How can I help?,,read
+p0046,in,2026-11-23 18:01:00,Hello,,
+p0046,out,2026-11-23 18:02:00,Hi! How can I help?,,read
+p0047,in,2026-11-17 09:01:00,Hello,,
+p0047,out,2026-11-17 09:02:00,Hi! How can I help?,,read
+p0048,in,2026-11-15 20:01:00,Hello,,
+p0048,out,2026-11-15 20:02:00,Hi! How can I help?,,read
+p0048,out,2026-11-16 02:00:00,Your trial is waiting,nudge,delivered
+p0049,in,2026-11-16 10:01:00,Hello,,
+p0049,out,2026-11-16 10:02:00,Hi! How can I help?,,read
+p0050,in,2026-11-10 12:01:00,Hello,,
+p0050,out,2026-11-10 12:02:00,Hi! How can I help?,,read
+p0051,in,2026-11-16 20:01:00,Hello,,
+p0051,out,2026-11-16 20:02:00,Hi! How can I help?,,read
+p0052,in,2026-11-16 21:01:00,Hello,,
+p0052,out,2026-11-16 21:02:00,Hi! How can I help?,,read
+p0052,out,2026-11-17 03:00:00,Your trial is waiting,nudge,delivered
+p0053,in,2026-11-10 17:01:00,Hello,,
+p0053,out,2026-11-10 17:02:00,Hi! How can I help?,,read
+p0054,in,2026-11-19 20:01:00,Hello,,
+p0054,out,2026-11-19 20:02:00,Hi! How can I help?,,read
+p0055,in,2026-11-10 14:01:00,Hello,,
+p0055,out,2026-11-10 14:02:00,Hi! How can I help?,,read
+p0056,in,2026-11-21 17:01:00,Hello,,
+p0056,out,2026-11-21 17:02:00,Hi! How can I help?,,read
+p0056,out,2026-11-21 23:00:00,Your trial is waiting,nudge,delivered
+p0057,in,2026-11-18 12:01:00,Hello,,
+p0057,out,2026-11-18 12:02:00,Hi! How can I help?,,read
+p0058,in,2026-11-18 11:01:00,Hello,,
+p0058,out,2026-11-18 11:02:00,Hi! How can I help?,,read
+p0059,in,2026-11-10 12:01:00,Hello,,
+p0059,out,2026-11-10 12:02:00,Hi! How can I help?,,read
+p0060,in,2026-11-10 09:01:00,Hello,,
+p0060,out,2026-11-10 09:02:00,Hi! How can I help?,,read
+p0060,out,2026-11-10 15:00:00,Your trial is waiting,nudge,delivered

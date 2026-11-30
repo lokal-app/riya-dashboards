@@ -27,6 +27,7 @@ from google.auth.transport.requests import Request as GoogleRequest
 from google.oauth2 import service_account
 from loguru import logger
 
+from app import product
 from app.config import settings
 from app.db import pool
 
@@ -50,7 +51,7 @@ SEGMENTS = {
     "subscribed", "trial_active", "sub_cancelled",
     "trial_cancelled", "trial_expired", "login_no_trial",
 }
-LANGUAGES = {"hi", "en", "ta", "te", "kn"}
+LANGUAGES = set(product.LANGS)
 
 _creds: service_account.Credentials | None = None
 _lock = asyncio.Lock()

@@ -224,7 +224,6 @@ CREATE TABLE IF NOT EXISTS ctwa_ads (
 CREATE INDEX IF NOT EXISTS ctwa_ads_campaign_idx ON ctwa_ads (campaign_id);
 -- The language of the ad that first brought the learner (chat language can change later).
 ALTER TABLE users ADD COLUMN IF NOT EXISTS ctwa_language VARCHAR(5);
-UPDATE users SET ctwa_language = 'hi' WHERE ctwa_ad_id IS NOT NULL AND ctwa_language IS NULL;
 
 -- 21 Nov 2026: reminder / push queries look up a learner's last inbound and outbound
 CREATE INDEX IF NOT EXISTS messages_user_dir_created_idx ON messages (user_id, direction, created_at);
@@ -239,3 +238,32 @@ CREATE TABLE IF NOT EXISTS dash_cache (
     data  JSONB NOT NULL,
     at    TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+-- Home dashboard (app/analytics.py). Small tables, one row per
+-- learner and day / per trial / per day, filled in the background.
+CREATE TABLE IF NOT EXISTS an_touch (          -- learners reached by retargeting on a day
+    day     DATE NOT NULL,
+    phone   VARCHAR(20) NOT NULL,
+    lang    VARCHAR(5) NOT NULL,
+    n       INTEGER NOT NULL,                  -- messages that day
+    replied BOOLEAN NOT NULL,
+    PRIMARY KEY (day, phone)
+);
+CREATE TABLE IF NOT EXISTS an_trial (          -- every trial has exactly one owner
+    phone    VARCHAR(20) PRIMARY KEY,
+    trial_at TIMESTAMPTZ NOT NULL,
+    paid     BOOLEAN NOT NULL,
+    own      VARCHAR(12) NOT NULL,             -- Ads | Retargeting | Organic
+    row_day  DATE NOT NULL,                    -- ad click day / message day / trial day
+    lang     VARCHAR(5) NOT NULL,
+    kind     VARCHAR(24),                      -- the message that got the credit
+    d0 BOOLEAN NOT NULL, d3 BOOLEAN NOT NULL, d7 BOOLEAN NOT NULL,
+    replied  BOOLEAN NOT NULL
+);
+CREATE INDEX IF NOT EXISTS an_trial_row_idx ON an_trial (row_day);
+CREATE INDEX IF NOT EXISTS an_trial_at_idx  ON an_trial (trial_at);
+CREATE TABLE IF NOT EXISTS an_meta (           -- Meta's message bill per day, INR without GST
+    day DATE PRIMARY KEY, cost_inr NUMERIC(12,2) NOT NULL, volume INTEGER NOT NULL
+);
+ALTER TABLE an_meta ADD COLUMN IF NOT EXISTS utility_inr NUMERIC(12,2) NOT NULL DEFAULT 0;   -- templates
+ALTER TABLE an_meta ADD COLUMN IF NOT EXISTS service_inr NUMERIC(12,2) NOT NULL DEFAULT 0;   -- replies and voice notes

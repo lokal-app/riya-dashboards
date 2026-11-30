@@ -13,6 +13,7 @@ from datetime import datetime, timedelta, timezone
 import httpx
 from loguru import logger
 
+from app import product
 from app.db import pool
 
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -41,22 +42,22 @@ async def _get(http: httpx.AsyncClient, params: dict) -> list[dict]:
     return out
 
 
-# Campaign name code -> language (the analyst's locale CASE, 24 Nov 2026).
-LOCALE_CODES = {"te_001": "te", "ta_002": "ta", "ka_003": "kn", "hi_004": "hi"}
+LOCALE_CODES = product.LANGUAGE_CODES   # part of the campaign name -> language
 
 
 def lang_of(campaign_name: str) -> str | None:
     n = (campaign_name or "").lower().replace("-", "_")
-    return next((lg for code, lg in LOCALE_CODES.items() if code in n), None)
+    hit = next((lg for code, lg in LOCALE_CODES.items() if code.lower() in n), None)
+    return hit or (product.DEFAULT_LANG if not LOCALE_CODES else None)
 
 
 async def discover_ads(http: httpx.AsyncClient, token: str) -> int:
-    """Register every ad in a campaign whose name contains "whatsapp" into ctwa_ads,
+    """Register every ad in a campaign named in product.toml into ctwa_ads,
     language from the campaign's locale code, so new campaigns, ad sets and ads
     count without anyone registering them by hand."""
     url = f"{G}/act_{ACCOUNT}/ads"
     params = {"access_token": token, "limit": 200, "fields": "id,name,adset_id,campaign{id,name}",
-              "filtering": '[{"field":"campaign.name","operator":"CONTAIN","value":"whatsapp"}]'}
+              "filtering": f'[{{"field":"campaign.name","operator":"CONTAIN","value":"{product.CAMPAIGN_CONTAINS}"}}]'}
     n = 0
     while url:
         r = await http.get(url, params=params)
@@ -89,6 +90,8 @@ async def sync_once(back_days: int = 1) -> dict:
     except Exception as exc:  # noqa: BLE001
         logger.warning(f"ad discovery failed: {exc}")
     camps = await _campaigns()
+    if not camps:
+        return {"status": "no_campaigns"}
     flt = f'[{{"field":"campaign.id","operator":"IN","value":{camps!r}}}]'.replace("'", '"')
     today = datetime.now(IST).date()
     yday = today - timedelta(days=back_days)
